@@ -26,6 +26,8 @@
             { type: 'youtube', id: 'tV_OkZD8Bgk', vertical: true, title: 'Régua Carvalho Europeu Naturalle · Silvia Veríssimo' },
             { type: 'youtube', id: 'w7qaePqZAQ4', vertical: true, title: 'Piso reto Carvalho Europeu Montblanc' },
             { type: 'youtube', id: 'M4UQmQ48K6E', vertical: true, title: 'Piso de Carvalho' },
+            { type: 'youtube', id: 'ObTdNwYBfNU', vertical: true, title: 'Carvalho Europeu Smoke · Casa no Bravíssima, Arthur Casas' },
+            { type: 'youtube', id: 'cyv7kMcPs6s', vertical: true, title: 'Instalação em Carvalho Europeu Smoke · Casa no Bravíssima, Arthur Casas' },
            ],
           collections: [
             {
