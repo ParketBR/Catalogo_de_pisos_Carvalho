@@ -92,7 +92,7 @@
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-16.jpg", name: "Carvalho Europeu Smoke" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-12.jpg", focus: '82%', name: "Carvalho Europeu<br>Wild Grey" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-18.jpg", name: "Carvalho Europeu Naturalle" },
-                { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-20.jpg", name: "Carvalho Europeu Milano" },
+                { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-20.jpg", focus: '80%', fit: 'contain', name: "Carvalho Europeu Milano" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-21.jpg", name: "Carvalho Europeu Naturalle" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-22.jpg", name: "Carvalho Europeu Naturalle" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-24.jpg", name: "Carvalho Europeu Nevado" },
