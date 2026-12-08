@@ -553,6 +553,16 @@
       transition: transform var(--dur) var(--ease);
     }
     .photo-stream-item.in-view img { transform: scale(1); }
+    /* Dupla lado a lado: duas fotos dividindo a mesma tela */
+    .photo-stream-duo { display: flex; }
+    .photo-duo-cell {
+      position: relative;
+      flex: 1 1 0;
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+    }
+    .photo-stream-duo .photo-stream-caption { left: 2rem; }
     /* Foto exibida inteira (fit contain) no desktop: a própria foto, desfocada,
        preenche o fundo. No celular volta ao corte normal (cover). */
     .photo-stream-item img.photo-fit-contain { object-fit: contain; }
@@ -564,7 +574,7 @@
       transform: scale(1.12);
     }
     @media (max-width: 768px) {
-      .photo-stream-item img[style*="object-fit"] { object-fit: cover !important; }
+      .photo-stream-item img.photo-fit-contain { object-fit: cover; }
       .photo-stream-item img.photo-blur-bg { display: none; }
     }
     .photo-stream-item img:not(.photo-blur-bg) { position: relative; z-index: 1; }
@@ -594,6 +604,10 @@
     @media (max-width: 768px) {
       .photo-stream-item { height: 55vh; }
       .photo-stream-caption { bottom: 1.5rem; left: 7vw; font-size: var(--text-caption); letter-spacing: 0.26em; }
+      .photo-stream-duo .photo-stream-caption { left: 7vw; letter-spacing: 0.26em; }
+      /* A dupla empilha no celular, cada foto com a altura de uma tela. */
+      .photo-stream-duo { flex-direction: column; height: auto; }
+      .photo-duo-cell { flex: none; height: 55vh; }
     }
 
     /* ── Video section ── */

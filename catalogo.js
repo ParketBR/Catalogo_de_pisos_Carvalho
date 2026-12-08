@@ -77,7 +77,8 @@
                 { src: "https://parket.com.br/wp-content/uploads/2026/03/27e09f2b-808a-4ecb-b60d-c2702e023383-1.jpg", name: "Carvalho Europeu Naturalle" },
                 { src: "https://parket.com.br/wp-content/uploads/2026/03/aa120b24-69d4-48d5-b47f-b73099b875ef-2-1.jpg", name: "Carvalho Europeu Naturalle" },
                 { src: "https://parket.com.br/wp-content/uploads/2026/03/european-oak-capuccino-1.jpeg", name: "Carvalho Europeu Cappuccino" },
-                { src: "https://parket.com.br/wp-content/uploads/2026/03/Imagem_7-30-1.webp", name: "Carvalho Europeu Marrone", fit: 'contain' },
+                { src: "https://parket.com.br/wp-content/uploads/2026/03/Imagem_7-30-1.webp", name: "Carvalho Europeu Marrone", pair: true },
+                { src: "fotos/capuccino-corredor.webp", name: "Carvalho Europeu Capuccino" },
                 { src: "https://parket.com.br/wp-content/uploads/2026/03/IMG_6862-1-scaled.jpg", focus: '88%', name: "Carvalho Europeu<br>Mont Blanc" },
                 { src: "https://parket.com.br/wp-content/uploads/2026/03/IMG_8925-2-1.jpeg", name: "Carvalho Europeu Milano" },
                 { src: "https://parket.com.br/wp-content/uploads/2026/03/oak-flooring-dinesen-victoria-miro-gallery-wide-wooden-floorboards-02-1.jpg", name: "Carvalho Europeu Naturalle" },
@@ -98,7 +99,9 @@
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-21.jpg", name: "Carvalho Europeu Naturalle" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-22.jpg", name: "Carvalho Europeu Naturalle" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-24.jpg", name: "Carvalho Europeu Nevado" },
-                { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-25.jpg", name: "Carvalho Europeu Batman" }
+                { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-25.jpg", name: "Carvalho Europeu Batman" },
+                { src: "fotos/chevron-milano.webp", name: "Carvalho Europeu Milano", pair: true },
+                { src: "fotos/espinha-smoked.webp", name: "Carvalho Europeu Smoked" }
               ]
             },
             {
@@ -484,22 +487,21 @@
           });
         }, { threshold: 0.25 });
 
-        photos.forEach((img, i) => {
+        // Miolo de uma foto (camadas + legenda). Reaproveitado tanto na foto
+        // sozinha quanto nas duplas que dividem a tela.
+        function photoInner(img, i, sizes) {
           const caption = img.name || names[i + 1];
           const num = String(i + 1).padStart(2, '0');
-          const item = document.createElement('figure');
-          item.className = 'photo-stream-item';
-          if (idPrefix) item.id = `foto-${idPrefix}-${i}`;
           const label = caption ? `<span class="photo-num-inline">${num}</span> ${caption}` : `<span class="photo-num-inline">${num}</span>`;
           const styleParts = [];
           if (img.focus) styleParts.push(`object-position: center ${img.focus}`);
-          if (img.fit) styleParts.push(`object-fit: ${img.fit}`);
+          const fitClass = img.fit ? ` class="photo-fit-${img.fit}"` : '';
           const focusStyle = styleParts.length ? ` style="${styleParts.join('; ')};"` : '';
           const proxiedSrc = proxify(img.src, 1600);
           // Imagens remotas ganham srcset (mobile baixa versão menor via proxy)
           const isRemote = img.src.includes('parket.com.br');
           const srcsetAttr = isRemote
-            ? ` srcset="${proxify(img.src, 800)} 800w, ${proxify(img.src, 1200)} 1200w, ${proxify(img.src, 1600)} 1600w" sizes="100vw"`
+            ? ` srcset="${proxify(img.src, 800)} 800w, ${proxify(img.src, 1200)} 1200w, ${proxify(img.src, 1600)} 1600w" sizes="${sizes}"`
             : '';
           // First photo of each stream loads eagerly with high priority
           const loadingAttr = i === 0 ? 'eager' : 'lazy';
@@ -509,14 +511,32 @@
           const blurLayer = img.fit === 'contain'
             ? `<img class="photo-blur-bg" aria-hidden="true" decoding="async" loading="${loadingAttr}" src="${proxiedSrc}" alt="">`
             : '';
-          item.innerHTML = `
+          return `
             ${blurLayer}
-            <img decoding="async" loading="${loadingAttr}"${priorityAttr} src="${proxiedSrc}"${srcsetAttr} alt="${caption || title + ' ' + (i + 1)}"${focusStyle}>
+            <img${fitClass} decoding="async" loading="${loadingAttr}"${priorityAttr} src="${proxiedSrc}"${srcsetAttr} alt="${caption || title + ' ' + (i + 1)}"${focusStyle}>
             <figcaption class="photo-stream-caption">${label}</figcaption>
           `;
+        }
+
+        for (let i = 0; i < photos.length; i++) {
+          const img = photos[i];
+          // `pair: true` cola esta foto na seguinte: as duas dividem uma tela.
+          const twin = img.pair && photos[i + 1] ? photos[i + 1] : null;
+          const item = document.createElement('figure');
+          item.className = twin ? 'photo-stream-item photo-stream-duo' : 'photo-stream-item';
+          if (idPrefix) item.id = `foto-${idPrefix}-${i}`;
+          if (twin) {
+            item.innerHTML = `
+              <div class="photo-duo-cell">${photoInner(img, i, '50vw')}</div>
+              <div class="photo-duo-cell"${idPrefix ? ` id="foto-${idPrefix}-${i + 1}"` : ''}>${photoInner(twin, i + 1, '50vw')}</div>
+            `;
+            i++;
+          } else {
+            item.innerHTML = photoInner(img, i, '100vw');
+          }
           container.appendChild(item);
           inViewIo.observe(item);
-        });
+        }
       }
 
       // ─── VIDEO BLOCK ─────────────────────────────────────────────
