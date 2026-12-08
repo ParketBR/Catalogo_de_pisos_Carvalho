@@ -79,7 +79,7 @@
                 { src: "https://parket.com.br/wp-content/uploads/2026/03/european-oak-capuccino-1.jpeg", name: "Carvalho Europeu Cappuccino" },
                 { src: "https://parket.com.br/wp-content/uploads/2026/03/Imagem_7-30-1.webp", name: "Carvalho Europeu Marrone", pair: true },
                 { src: "fotos/capuccino-corredor.webp", name: "Carvalho Europeu Capuccino" },
-                { src: "https://parket.com.br/wp-content/uploads/2026/03/IMG_6862-1-scaled.jpg", focus: '88%', name: "Carvalho Europeu<br>Mont Blanc" },
+                { src: "https://parket.com.br/wp-content/uploads/2026/03/IMG_6862-1-scaled.jpg", focus: '76%', name: "Carvalho Europeu<br>Mont Blanc" },
                 { src: "https://parket.com.br/wp-content/uploads/2026/03/IMG_8925-2-1.jpeg", name: "Carvalho Europeu Milano" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-01.jpg", name: "Carvalho Europeu Light Brown" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-03.jpg", name: "Carvalho Europeu<br>Mont Blanc" },
@@ -98,7 +98,7 @@
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-21.jpg", name: "Carvalho Europeu Naturalle" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-22.jpg", name: "Carvalho Europeu Naturalle" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-24.jpg", name: "Carvalho Europeu Nevado" },
-                { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-25.jpg", name: "Carvalho Europeu Batman"
+                { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-25.jpg", name: "Carvalho Europeu Batman" }
               ]
             },
             {
