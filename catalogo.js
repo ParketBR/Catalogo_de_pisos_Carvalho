@@ -83,7 +83,6 @@
                 { src: "https://parket.com.br/wp-content/uploads/2026/03/IMG_8925-2-1.jpeg", name: "Carvalho Europeu Milano" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-01.jpg", name: "Carvalho Europeu Light Brown" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-03.jpg", name: "Carvalho Europeu<br>Mont Blanc" },
-                { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-05.jpg", name: "Carvalho Europeu Nevado" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-06.jpg", name: "Carvalho Europeu Batman" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-07.jpg", name: "Carvalho Europeu Armani" },
                 { src: "https://parket.com.br/wp-content/uploads/2025/10/PRO_PI_CA-08.jpg", name: "Carvalho Europeu Armani" },
